@@ -62,7 +62,7 @@ async def upload_document(file: UploadFile, user: User = Depends(current_active_
     except Exception as exc:
         log.exception("indexing failed")
         try:  # best effort: don't leave half-indexed vectors behind
-            await vector_store.delete_document(str(user.id), str(doc.id))
+            await vector_store.delete_document(str(user.id), str(doc.id), len(chunks))
         except Exception:
             pass
         code, message = classify(exc)
@@ -81,7 +81,7 @@ async def delete_document(doc_id: str, user: User = Depends(current_active_user)
         raise HTTPException(404, "Document not found.")
     if not doc or doc.user_id != user.id:
         raise HTTPException(404, "Document not found.")
-    await vector_store.delete_document(str(user.id), str(doc.id))
+    await vector_store.delete_document(str(user.id), str(doc.id), doc.chunks)
     await s.delete(doc)
     await s.commit()
     invalidate_user(str(user.id))

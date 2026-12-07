@@ -1,0 +1,6 @@
+# Install ONLY in a separate virtual environment (.venv-eval), not in the app's one.
+ragas==0.4.3
+langchain-community<0.4
+openai>=1.50
+pandas>=2.0
+python-dotenv>=1.0

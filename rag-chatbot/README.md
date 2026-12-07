@@ -145,6 +145,8 @@ locust -f tests/load/locustfile.py --host http://localhost:8000   # open http://
 python tests/load/ws_load.py --users 50 --messages 3              # WebSocket chat, prints p50/p95 time-to-first-token
 ```
 
+**Answer quality with Ragas:** see `backend/evals/README.md` (test PDF and 30 questions included).
+
 **Frontend Lighthouse (target 90+):**
 
 ```bash

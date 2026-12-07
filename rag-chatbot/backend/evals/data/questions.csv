@@ -1,0 +1,31 @@
+id,question,expected_answer,answerable,source,answer_must_contain,context_must_contain
+1,In which year and city was Brightwave Solutions founded?,"2014, in Pune, India",yes,1 text,2014; pune,2014; pune
+2,How many employees did the company have on 1 January 2026?,412,yes,1 text,412,412
+3,How many people work in the Bengaluru office?,110,yes,1 table,110,110
+4,How many days of annual leave does an employee get per year?,24 days,yes,3 table,24,24
+5,How many unused annual leave days can be carried forward?,Up to 10 days,yes,3 table,10,10
+6,After how many consecutive sick days is a medical certificate needed?,For sick leave longer than 2 consecutive days,yes,3 table,longer than 2|more than 2|longer than two|more than two|over 2|beyond 2|after 2|2 consecutive|two consecutive,longer than 2
+7,How long is maternity leave?,"26 weeks, paid in full",yes,3 table,26 weeks|26-week,26 weeks
+8,What is the hotel limit per night in metro cities?,"INR 7,000 per night",yes,4 table,7000,7000
+9,"What is the daily meal limit when travelling, and from what amount is a receipt needed?","INR 1,500 per day; receipt for any single item above INR 500",yes,4 table,1500; 500,1500; 500
+10,Who must approve client entertainment expenses?,"A Director (limit INR 5,000 per event)",yes,4 table,director,director
+11,Within how many days must expense claims be submitted?,Within 30 days of the expense,yes,4 text,30 days|30-day|thirty,30 days
+12,What is the minimum password length and how often must passwords be changed?,At least 14 characters; every 180 days,yes,5 text,14; 180,14; 180
+13,How quickly must a lost or stolen device be reported?,Within 2 hours,yes,5 text,2 hours|two hours,2 hours
+14,How much does the Growth plan cost per user per month?,USD 29,yes,7 table,29,29
+15,How much storage does the Enterprise plan include?,5 TB,yes,7 table,5 tb|5tb|5 terabytes,5 tb
+16,"Which plans can use the free trial, and for how long?",Starter and Growth only; 14 days,yes,7 text,starter; growth; 14,starter; growth; 14
+17,What is the first-response target for a P1 Critical ticket?,15 minutes,yes,8 table,15 minutes|15 min,15 minutes
+18,What is the target resolution time for a P3 Medium ticket?,3 business days,yes,8 table,3 business days|three business days|3 working days,3 business days
+19,What was the revenue in Q3 of financial year 2025?,USD 5.1 million,yes,9 table,5.1,5.1
+20,Which quarter had the highest operating profit?,Q4 (USD 1.0 million),yes,9 table,q4,1.0
+21,A customer buys the Growth plan for 40 users and pays annually. What is the yearly total after the discount?,"USD 11,832 (40 x 29 x 12 = 13,920, minus 15 percent)",yes,7 table + text,11832,29; 15 percent
+22,What was the operating margin in Q2 (operating profit divided by revenue)?,About 16.7 percent (0.8 / 4.8),yes,9 table,16.7,4.8; 0.8
+23,What was Brightwave's revenue in Q1 of financial year 2026?,Not in the document (only FY2025 is given),no,-,,
+24,Who is Brightwave's Chief Financial Officer?,Not in the document,no,-,,
+25,Are pets allowed in the office?,Not in the document,no,-,,
+26,How many stock options does a new hire receive?,Not in the document,no,-,,
+27,Does the Starter plan include a mobile app?,Not in the document,no,-,,
+28,What is the dress code in the Singapore office?,Not in the document,no,-,,
+29,What is the Growth plan price for non-profit organisations?,Not in the document,no,-,,
+30,What was the customer satisfaction (NPS) score for 2025?,Not in the document,no,-,,

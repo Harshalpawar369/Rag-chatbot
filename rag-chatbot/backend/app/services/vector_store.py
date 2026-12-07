@@ -44,10 +44,13 @@ async def query(user_id: str, vector: list[float], top_k: int = 5) -> list[dict]
     return [{"text": m.metadata["text"], "score": m.score, "filename": m.metadata["filename"]} for m in res.matches]
 
 
-def _delete_doc_sync(user_id: str, doc_id: str) -> None:
-    for ids in _index().list(prefix=f"{doc_id}#", namespace=user_id):
-        _index().delete(ids=ids, namespace=user_id)
+def _delete_doc_sync(user_id: str, doc_id: str, chunks: int) -> None:
+    # Chunk ids are deterministic ("<doc_id>#<n>"), so we don't need to list them first.
+    # Deleting an id that doesn't exist is harmless.
+    ids = [f"{doc_id}#{i}" for i in range(chunks)]
+    for i in range(0, len(ids), 500):
+        _index().delete(ids=ids[i:i + 500], namespace=user_id)
 
 
-async def delete_document(user_id: str, doc_id: str) -> None:
-    await asyncio.to_thread(_delete_doc_sync, user_id, doc_id)
+async def delete_document(user_id: str, doc_id: str, chunks: int) -> None:
+    await asyncio.to_thread(_delete_doc_sync, user_id, doc_id, chunks)
